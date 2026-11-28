@@ -5,7 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-11-28
+
+### Changed
+
+- **PHP 8.3–8.6 only:** `composer.json` requires `>=8.3 <8.7`; PHP 8.2 is no longer supported. CI quality matrix and functional jobs use 8.3–8.6; README requirements updated.
+
+### Fixed
+
+- Acceptance CI: Docker acceptance job runs on PHP 8.3 (aligned with the supported floor).
+
 ## [1.2.10] - 2026-11-18
+
+### Changed
+
+- CI: GitHub Actions jobs use Ubuntu 24.04 runners.
 
 ### Fixed
 - Frontend plugin: load inline feed records by the localized content element uid (`_LOCALIZED_UID`) so translated feed URLs render on non-default languages.
@@ -30,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Codeception acceptance: set `support_namespace: Support`, add Docker `--network-alias chrome`, and pass `TYPO3_PATH_*` to the acceptance PHP stack only (not the Codeception bootstrap container).
 - Functional CI: require `typo3/testing-framework` ^9.3 for TYPO3 14; PostgreSQL CI uses `postgres` superuser; acceptance CI prefers Docker on GHA.
 - Backend feed preview: read the content element record as a `Record` (TYPO3 14) or array (TYPO3 13.4), fixing a fatal on 13.4 and the PHPStan `toArray()` error.
+- PHPStan: handle TYPO3 13/14 `GridColumnItem::getRecord()` return type.
 
 ## [1.2.6] - 2026-07-15
 
@@ -40,10 +55,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - `warmCache()` no longer rejects cached feeds when the URL fails SSRF DNS validation; validation applies only on cache misses.
+- Functional test database configuration and PHP 8.5 PHPUnit deprecation noise in CI.
 
 ### Changed
 - Declare `extra.typo3/cms.Package.providesPackages` in `composer.json` for TYPO3 v14.3 metadata.
 - Switch PHP-CS-Fixer ruleset from `@PER-CS1.0` to `@PER-CS1x0` and exclude `node_modules` / vendor paths from CS scans.
+- PHPStan raised to level 8; baseline removed.
+- Adopt TYPO3 coding standards via `typo3/coding-standards`.
 
 ## [1.2.4] - 2026-06-22
 
@@ -147,6 +165,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release: RSS feed content element with automatic feed updates via a scheduler task, documentation, license and extension icon.
 
+[1.3.0]: https://github.com/MatthiasPeltzer/mpc-rss/compare/v1.2.10...v1.3.0
 [1.2.10]: https://github.com/MatthiasPeltzer/mpc-rss/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/MatthiasPeltzer/mpc-rss/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/MatthiasPeltzer/mpc-rss/compare/v1.2.7...v1.2.8
