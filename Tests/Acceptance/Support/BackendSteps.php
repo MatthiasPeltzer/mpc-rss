@@ -9,6 +9,11 @@ namespace Mpc\MpcRss\Tests\Acceptance\Support;
  */
 trait BackendSteps
 {
+    private const string WIZARD_ROOT_SCRIPT = <<<'JS'
+        const wizard = document.querySelector('typo3-backend-new-record-wizard');
+        const root = wizard?.shadowRoot ?? wizard;
+        JS;
+
     public function openBackendModule(string $modulePath): void
     {
         $this->switchToIFrame();
@@ -34,11 +39,14 @@ trait BackendSteps
     public function selectNewRecordWizardCategory(string $identifier): void
     {
         $escapedIdentifier = json_encode($identifier, JSON_THROW_ON_ERROR);
-        $this->executeJS(
-            'document.querySelector("typo3-backend-new-record-wizard")'
-            . '.shadowRoot.querySelector("button[data-identifier=" + ' . $escapedIdentifier . ' + "]")?.click();'
-        );
-        $this->wait(0.5);
+        $this->waitForJS(self::WIZARD_ROOT_SCRIPT . "\n" . <<<JS
+            const tab = root?.querySelector('button[role="tab"][data-identifier="' + CSS.escape($escapedIdentifier) + '"]');
+            if (!tab || tab.disabled || !tab.checkVisibility({visibilityProperty: true})) {
+                return false;
+            }
+            tab.click();
+            return true;
+            JS);
     }
 
     public function seeNewRecordWizardItem(string $label, ?string $categoryIdentifier = null): void
@@ -50,7 +58,11 @@ trait BackendSteps
             $this->selectNewRecordWizardCategory($categoryIdentifier);
         }
 
-        $categories = (string)$this->grabAttributeFrom('typo3-backend-new-record-wizard', 'categories');
-        $this->assertStringContainsString($label, $categories, 'Expected new content wizard item: ' . $label);
+        $escapedLabel = json_encode($label, JSON_THROW_ON_ERROR);
+        $this->waitForJS(self::WIZARD_ROOT_SCRIPT . "\n" . <<<JS
+            return root !== null && Array.from(root.querySelectorAll('button.item .item-body-label')).some(
+                item => item.textContent.trim() === $escapedLabel && item.checkVisibility({visibilityProperty: true})
+            );
+            JS);
     }
 }
