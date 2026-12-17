@@ -4,7 +4,7 @@ TYPO3 extension for displaying RSS/Atom feeds with grouping, pagination, and bac
 
 ## Requirements
 
-- TYPO3 13.x or 14.x
+- TYPO3 13.4 or 14.3 (`^13.4 || ^14.3`)
 - PHP 8.3–8.6 (`>=8.3 <8.7`)
 
 ## Installation

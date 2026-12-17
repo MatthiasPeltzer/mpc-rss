@@ -39,7 +39,9 @@ The RSS cache (`mpc_rss`) is independent of the page and system caches:
 | Blogs | 30 min | 3600 s |
 | Daily digest | 60 min | 7200 s |
 
-Set cache lifetime >= update frequency so visitors always hit a warm cache.
+Set cache lifetime >= update frequency to reduce visitor-triggered refreshes. The
+command's default lifetime is 600 seconds; set `--cache-lifetime` explicitly
+when the scheduled interval is longer.
 
 ## Troubleshooting
 
