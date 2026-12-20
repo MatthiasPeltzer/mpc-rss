@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Update the default feed template for Bootstrap 6. Feed cards keep a responsive one-, two-, or three-column layout; filters, metadata, and pagination use the new spacing and foreground utilities.
+- Switch the empty-feed and no-feeds-configured notices to Bootstrap 6 `theme-info` and `theme-warning` alerts. Feed fetching, grouping, and pagination behavior are unchanged.
+
+### Upgrade
+
+- The default template expects Bootstrap 6 styles from the site's frontend. Sites using Bootstrap 5 or a different frontend framework should keep a matching [custom feed template](Documentation/CustomTemplates.md#frontend-styles).
+
 ## [1.3.1] - 2026-12-13
 
 ### Fixed

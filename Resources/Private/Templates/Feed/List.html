@@ -7,10 +7,10 @@
         <f:if condition="{grouped}">
           <f:then>
             <f:if condition="{showFilter}">
-              <nav class="rss-categories mb-3" aria-label="{navigationLabel}">
+              <nav class="rss-categories mb-5" aria-label="{navigationLabel}">
                 <f:comment><!-- Navigation label changes based on grouping mode --></f:comment>
                 <f:if condition="{navigationLabel}">
-                  <p class="h6 text-muted mb-2">
+                  <p class="h6 fg-secondary mb-3">
                     <f:switch expression="{groupingMode}">
                       <f:case value="category"><f:translate key="navigation.filterByCategory" default="Filter by Category" /></f:case>
                       <f:case value="source"><f:translate key="navigation.filterBySource" default="Filter by Source" /></f:case>
@@ -19,7 +19,7 @@
                     </f:switch>
                   </p>
                 </f:if>
-                <ul class="nav nav-pills flex-wrap gap-2" data-grouping-mode="{groupingMode}">
+                <ul class="nav nav-pills flex-wrap gap-3" data-grouping-mode="{groupingMode}">
                   <f:for each="{categories}" as="cat">
                     <li class="nav-item">
                       <f:if condition="{cat} == {activeCategory}">
@@ -36,9 +36,9 @@
               </nav>
             </f:if>
             <f:for each="{grouped}" as="entries" key="category" iteration="groupIteration">
-              <section class="rss-category mb-4" aria-labelledby="rss-group-{contentUid}-{groupIteration.cycle}">
-                <h2 id="rss-group-{contentUid}-{groupIteration.cycle}" class="h5 mb-3">{category}</h2>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+              <section class="rss-category mb-7" aria-labelledby="rss-group-{contentUid}-{groupIteration.cycle}">
+                <h2 id="rss-group-{contentUid}-{groupIteration.cycle}" class="h5 mb-5">{category}</h2>
+                <div class="row row-cols-1 md:row-cols-2 xl:row-cols-3 g-5 contains-inline">
                   <f:for each="{entries}" as="entry">
                     <div class="col">
                       <div class="card h-100 position-relative">
@@ -49,15 +49,15 @@
                           <f:else />
                         </f:if>
                         <div class="card-body">
-                          <h3 class="card-title h6 mb-2">
+                          <h3 class="card-title h6 mb-3">
                             <a href="{entry.link}" target="_blank" rel="noopener noreferrer" class="stretched-link text-decoration-none">{entry.title}</a>
                           </h3>
-                          <div class="card-text small text-body-secondary mb-2">
+                          <div class="card-text small fg-2 mb-3">
                             <f:if condition="{entry.date}">
                               <time datetime="{entry.date}"><f:format.date date="{entry.date}" format="d.m.Y H:i" /></time>
                             </f:if>
                             <f:if condition="{entry.sourceName}">
-                              <span class="ms-2">{entry.sourceName}</span>
+                              <span class="ms-3">{entry.sourceName}</span>
                             </f:if>
                           </div>
                           <div class="card-text">
@@ -71,7 +71,7 @@
               </section>
             </f:for>
             <f:if condition="{paginate} && {pagination}">
-              <nav class="rss-pagination mt-3" aria-label="{f:translate(key: 'pagination.navigation', default: 'RSS pagination')}">
+              <nav class="rss-pagination mt-5" aria-label="{f:translate(key: 'pagination.navigation', default: 'RSS pagination')}">
                 <ul class="pagination">
                   <f:if condition="{pagination.page} > 1">
                     <li class="page-item">
@@ -108,14 +108,14 @@
             </f:if>
           </f:then>
           <f:else>
-            <div class="alert alert-info" role="status">
+            <div class="alert theme-info" role="status">
               <f:translate key="LLL:EXT:mpc_rss/Resources/Private/Language/locallang.xlf:rss.no_items">No items found in the selected feeds.</f:translate>
             </div>
           </f:else>
         </f:if>
       </f:then>
       <f:else>
-        <div class="alert alert-warning" role="status">
+        <div class="alert theme-warning" role="status">
           <strong><f:translate key="LLL:EXT:mpc_rss/Resources/Private/Language/locallang.xlf:rss.no_feeds">No RSS feeds configured. Please add feeds in the content element.</f:translate></strong>
         </div>
       </f:else>

@@ -24,6 +24,18 @@ your_sitepackage/Resources/Private/
 └── Templates/Feed/List.html
 ```
 
+## Frontend styles
+
+The bundled `Feed/List.html` uses Bootstrap 6 classes and relies on the site
+package to load their CSS. It uses `md:row-cols-2` and `xl:row-cols-3` for the
+responsive card grid and `alert theme-info` / `alert theme-warning` for the
+feed status messages.
+
+If your site still uses Bootstrap 5 or custom CSS, override `Feed/List.html`
+with markup that matches your frontend. If you already override it and are
+moving to Bootstrap 6, review the grid, spacing, text colors, and alerts
+against the bundled template. The template variables below are unchanged.
+
 ## Template variables
 
 **Layout / grouping:**
