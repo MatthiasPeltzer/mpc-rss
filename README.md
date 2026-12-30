@@ -11,9 +11,10 @@ TYPO3 extension for displaying RSS/Atom feeds with grouping, pagination, and bac
 
 ```bash
 composer require mpc/mpc-rss
+vendor/bin/typo3 extension:setup --extension=mpc_rss
 ```
 
-Activate in the Extension Manager, then run **Maintenance > Analyze Database Structure**.
+The second command creates the database tables.
 
 ## Quick Start
 
