@@ -7,6 +7,16 @@ TYPO3 extension for displaying RSS/Atom feeds with grouping, pagination, and bac
 - TYPO3 13.4 or 14.3 (`^13.4 || ^14.3`)
 - PHP 8.3–8.6 (`>=8.3 <8.7`)
 
+## Supported Versions
+
+- **2.x** (Bootstrap 6 template) receives features, bug fixes, and security fixes.
+- **1.x** (Bootstrap 5 template) receives security fixes only, until 6 months
+  after the stable 2.0.0 release. Until that release, serious bugs are fixed as
+  well.
+
+To stay on the Bootstrap 5 template, require `mpc/mpc-rss:^1.3`. See the
+[security policy](SECURITY.md#supported-versions) for details.
+
 ## Installation
 
 ```bash
