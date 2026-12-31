@@ -26,6 +26,9 @@ vendor/bin/typo3 extension:setup --extension=mpc_rss
 
 The second command creates the database tables.
 
+Without a version, Composer installs the latest stable release. To test the
+Bootstrap 6 template, require `mpc/mpc-rss:^2.0@alpha` instead.
+
 ## Quick Start
 
 1. Add a content element: **Plugin > MPC RSS Feed**
