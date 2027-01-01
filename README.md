@@ -21,9 +21,13 @@ To stay on the Bootstrap 5 template, require `mpc/mpc-rss:^1.3`. See the
 
 ```bash
 composer require mpc/mpc-rss
+vendor/bin/typo3 extension:setup --extension=mpc_rss
 ```
 
-Activate in the Extension Manager, then run **Maintenance > Analyze Database Structure**.
+The second command creates the database tables.
+
+Without a version, Composer installs the latest stable release. To test the
+Bootstrap 6 template, require `mpc/mpc-rss:^2.0@alpha` instead.
 
 ## Quick Start
 
